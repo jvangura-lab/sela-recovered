@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*
+ ---break---
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Practice design tokens, Sela Aesthetic Studio.
+ *
+ * Brand identity lives in lib/config.ts; the values below are the visual
+ * tokens that need to change per variant. Mobile-first type-scale CSS
+ * variables are redefined at md (>=768px) and bridged into Tailwind via
+ * @theme inline so utilities like `text-h1` resolve responsively.
+ */
+:root {
+  /* Sela register, RETAIL STUDIO. Blush-porcelain canvas, graphite ink,
+     terracotta-coral as the DOMINANT CTA, sage as the cool secondary accent.
+     Token NAMES are preserved from the shared base so the (funnel) booking
+     engine + components/lane/* restyle for free; only VALUES change. */
+  --color-primary: #B85F47;           /* terracotta coral. CTA fill. AA-passing on cream. */
+  --color-secondary: #3E5C49;         /* sage. Secondary accents. */
+  --color-background: #FBF6F1;        /* blush-porcelain canvas */
+  --color-text: #2a2a2a;              /* warm graphite ink (warmer than #1F2422; brief spec) */
+  --color-subdued: #6B5F58;           /* warm slate. Secondary text + eyebrow labels (5.75:1) */
+  --color-surface: #FBF6F1;           /* cards read blush; hairline + hover-shadow define them */
+  --color-warm-border: #E8DDD3;       /* warm hairline border */
+  /* Eyebrow micro-labels: warm slate, DM Mono (per spec). 5.75:1 on canvas. */
+  --color-kicker: #6B5F58;
+  /* Deep coral, hover/active states AND small coral text links on canvas
+     (#B85F47 text = 4.10 fails AA; #A85940 = 4.69 passes). */
+  --color-coral-deep: #A85940;
+  --color-sage: #3E5C49;
+  /* Override shadcn's neutral --border so border-border resolves to the warm hairline. */
+  --border: #E8DDD3;
+  /* Retail radius, 12px cards (softer than Devereaux 6px / Lumera 4px).
+     Buttons use pill (rounded-full) per component; images use 8px per component. */
+  --radius: 12px;
+
+  /* Type scale, Instrument Serif (display) + Hanken Grotesk (body).
+     H1 36/56, H2 28/40, body 16/17 @ 1.55 (medspa retail benchmark). */
+  --text-display-size: 2.5rem;        /* 40px mobile */
+  --text-h1-size: 2.25rem;            /* 36px mobile */
+  --text-h2-size: 1.75rem;            /* 28px mobile */
+  --text-body-size: 1rem;             /* 16px */
+  --text-small-size: 0.875rem;        /* 14px */
+  --text-caption-size: 0.75rem;       /* 12px */       --background: oklch(1 0 0);       --foreground: oklch(0.145 0 0);       --card: oklch(1 0 0);       --card-foreground: oklch(0.145 0 0);       --popover: oklch(1 0 0);       --popover-foreground: oklch(0.145 0 0);       --primary: oklch(0.205 0 0);       --primary-foreground: oklch(0.985 0 0);       --secondary: oklch(0.97 0 0);       --secondary-foreground: oklch(0.205 0 0);       --muted: oklch(0.97 0 0);       --muted-foreground: oklch(0.556 0 0);       --accent: oklch(0.97 0 0);       --accent-foreground: oklch(0.205 0 0);       --destructive: oklch(0.577 0.245 27.325);       --border: oklch(0.922 0 0);       --input: oklch(0.922 0 0);       --ring: oklch(0.708 0 0);       --chart-1: oklch(0.87 0 0);       --chart-2: oklch(0.556 0 0);       --chart-3: oklch(0.439 0 0);       --chart-4: oklch(0.371 0 0);       --chart-5: oklch(0.269 0 0);       --radius: 0.625rem;       --sidebar: oklch(0.985 0 0);       --sidebar-foreground: oklch(0.145 0 0);       --sidebar-primary: oklch(0.205 0 0);       --sidebar-primary-foreground: oklch(0.985 0 0);       --sidebar-accent: oklch(0.97 0 0);       --sidebar-accent-foreground: oklch(0.205 0 0);       --sidebar-border: oklch(0.922 0 0);       --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-display-size: 4.5rem;      /* 72px desktop */
+    --text-h1-size: 3.5rem;           /* 56px desktop */
+    --text-h2-size: 2.5rem;           /* 40px desktop */
+    --text-body-size: 1.0625rem;      /* 17px desktop */
+  }
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-background: var(--color-background);
+  --color-text: var(--color-text);
+  --color-subdued: var(--color-subdued);
+  --color-surface: var(--color-surface);
+  --color-kicker: var(--color-kicker);
+  --color-warm-border: var(--color-warm-border);
+  --color-coral-deep: var(--color-coral-deep);
+  --color-sage: var(--color-sage);
+
+  /* Phase 2.5a Path B — single-family stack. Hanken Grotesk carries every
+     surface (display + body + UI + mono). Hierarchy comes from weight
+     contrast at the call sites (H1 bold, H2 semibold), not family contrast.
+     The .font-mono utility below adds tabular-nums so prices/durations/IDs
+     align without a separate family. */
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-sans), system-ui, sans-serif;
+
+  /* Display = Instrument Serif at -0.02em. */
+  --text-display: var(--text-display-size);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: var(--text-h1-size);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: var(--text-h2-size);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+  --text-body: var(--text-body-size);
+  --text-body--line-height: 1.55;
+  --text-small: var(--text-small-size);
+  --text-small--line-height: 1.5;
+  --text-caption: var(--text-caption-size);
+  --text-caption--line-height: 1.4;
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  /* Retail radius scale, 12px is the card default; rounded-xl/2xl resolve to 12px. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 20px;
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hanken-as-mono: same family as body, but with tabular-nums + tighter tracking
+   so price/duration columns align like a true mono. Used wherever the old
+   `font-mono` utility appears (prices, member IDs, time-slot labels). */
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+}
+
+/*
+ ---break---
+ */
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ ---break---
+ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/*
+ ---break---
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SELA MOTION, friendly, tactile, retail-confident. CSS-driven, no springs.
+   ───────────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* MobileBookBar, slide up once on mount, then stay. */
+@keyframes sela-bookbar-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.sela-bookbar {
+  animation: sela-bookbar-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Membership panel, warm coral-tinted gradient fades in on hover (bottom-right).
+   400ms in, 300ms out. */
+.sela-membership {
+  position: relative;
+}
+.sela-membership::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 120% at 100% 100%,
+    color-mix(in srgb, var(--color-primary) 8%, transparent) 0%,
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease-out; /* out */
+}
+.sela-membership:hover::after {
+  opacity: 1;
+  transition: opacity 400ms ease-out; /* in */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  /* Disable transform-based motion; preserve color / background / opacity. */
+  .sela-bookbar { animation: none !important; }
+  .motion-arrow,
+  .motion-zoom { transform: none !important; }
+  .motion-tactile:hover,
+  .motion-tactile:active { transform: none !important; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   SELA BOOKING LANE ACTIVE OVERRIDES, restyles the shared lane components for
+   Sela's retail register WITHOUT refactoring them or touching state/flow.
+   Scoped to the (funnel) wrapper (<main class="route-funnel">). Hooks:
+   [data-lane-row] (ServiceRow), [data-field] (Field), [data-lane-summary]
+   (BookingSummary), [data-slot=button][data-variant=default] (lane CTAs).
+   StepIndicator's structural pill treatment is handled by variant="retail".
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* 1. ServiceRow → retail card: 12px, blush, warm hairline, hover lift+shadow. */
+.route-funnel [data-lane-row] {
+  border: 1px solid var(--color-warm-border) !important;
+  border-radius: 12px;
+  padding: 1.1rem;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out,
+    border-color 200ms ease-out, background-color 200ms ease-out;
+}
+.route-funnel [data-lane-row]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 36, 34, 0.08);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-warm-border)) !important;
+}
+/* Tap/selection feedback, coral 12% fill + full coral border. */
+.route-funnel [data-lane-row]:active,
+.route-funnel [data-lane-row]:focus-visible {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)) !important;
+  border-color: var(--color-primary) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-funnel [data-lane-row]:hover { transform: none !important; }
+}
+
+/* 2. Field inputs → 12px, blush, coral focus border, NO ring (retail-clean). */
+.route-funnel [data-field] input,
+.route-funnel [data-field] textarea {
+  border-radius: 12px !important;
+  background-color: var(--color-background) !important;
+}
+.route-funnel [data-field] input:focus,
+.route-funnel [data-field] input:focus-visible,
+.route-funnel [data-field] textarea:focus,
+.route-funnel [data-field] textarea:focus-visible {
+  border-color: var(--color-primary) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* Numeric / date / tel inputs in tabular-nums Hanken. */
+.route-funnel [data-field] input[type="date"],
+.route-funnel [data-field] input[type="tel"],
+.route-funnel [data-field] input[inputmode="numeric"] {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. BookingSummary → 12px, blush, warm hairline, sage left-accent (reference
+   info uses the cool secondary accent, not coral). */
+.route-funnel [data-lane-summary] {
+  border-radius: 12px !important;
+  background-color: var(--color-background) !important;
+  border-color: var(--color-warm-border) !important;
+  border-left: 3px solid var(--color-secondary) !important;
+}
+
+/* 4. Lane primary CTAs (Continue / Confirm) → coral pill, matching marketing. */
+.route-funnel button[data-slot="button"][data-variant="default"],
+.route-funnel a[data-slot="button"][data-variant="default"] {
+  border-radius: 9999px !important;
+}
